@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Fresh Indian snacks at Banshidhar Kachori Wala, Kankaria Gate No. 3.">
+<title>Banshidhar Kachori Wala | Fresh Snacks</title>
+<style>
+:root{--red:#a52b19;--orange:#f39b28;--cream:#fff8ed;--ink:#29231f}
+*{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
+header{background:var(--red);color:#fff;padding:15px 6%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{font-size:1.2rem;font-weight:800;letter-spacing:.3px} nav a{color:#fff;text-decoration:none;margin-left:18px;font-weight:600}
+.hero{padding:65px 7%;text-align:center;background:linear-gradient(135deg,#7d1e12,#c94b1d);color:#fff}
+.hero .eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:.8rem;color:#ffd89a;font-weight:700}
+.hero h1{font-size:clamp(2.2rem,7vw,4.3rem);line-height:1.05;margin:12px auto;max-width:850px}
+.hero p{font-size:1.1rem;max-width:620px;margin:16px auto 25px;color:#ffead0}
+.btn{display:inline-block;background:var(--orange);color:#28170a;text-decoration:none;padding:12px 22px;border-radius:30px;font-weight:800}
+section{padding:48px 7%;max-width:1100px;margin:auto}
+h2{text-align:center;font-size:2rem;margin:0 0 10px;color:var(--red)}
+.sub{text-align:center;color:#766b61;margin:0 auto 28px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.item{background:#fff;border:1px solid #f0dfc9;border-radius:16px;padding:20px;box-shadow:0 5px 18px #5d2b1010}
+.item .emoji{font-size:2rem}.item h3{margin:10px 0 4px}.price{font-weight:800;color:var(--red);font-size:1.15rem}
+.note{text-align:center;color:#766b61;font-size:.92rem;margin-top:20px}
+.location{background:#f8ead5;border-radius:18px;text-align:center;padding:28px}
+footer{background:#2c211c;color:#f7e9d8;text-align:center;padding:22px;font-size:.9rem}
+@media(max-width:560px){header{justify-content:center;text-align:center}nav a{margin:0 8px}.hero{padding:52px 6%}section{padding:38px 6%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">🥟 Banshidhar Kachori Wala</div>
+  <nav><a href="#menu">Menu</a><a href="#location">Location</a></nav>
+</header>
+<main>
+  <div class="hero">
+    <div class="eyebrow">Fresh • Tasty • Made with care</div>
+    <h1>Good food, happy mood!</h1>
+    <p>Enjoy your favourite Indian snacks at Banshidhar Kachori Wala.</p>
+    <a class="btn" href="#menu">Explore Our Menu</a>
+  </div>
+  <section id="menu">
+    <h2>Our Menu</h2>
+    <p class="sub">Popular snacks and prices</p>
+    <div class="menu">
+      <article class="item"><div class="emoji">🥟</div><h3>Samosa</h3><div class="price">₹30</div></article>
+      <article class="item"><div class="emoji">🟠</div><h3>Kachori</h3><div class="price">₹30</div></article>
+      <article class="item"><div class="emoji">🍔</div><h3>Vada Pav</h3><div class="price">₹35</div></article>
+      <article class="item"><div class="emoji">🍲</div><h3>Pavva (Poha)</h3><div class="price">₹20</div></article>
+      <article class="item"><div class="emoji">🥣</div><h3>Dahi Kachori</h3><div class="price">₹50</div></article>
+      <article class="item"><div class="emoji">🍽️</div><h3>More Snacks</h3><div class="price">Ask in store</div></article>
+    </div>
+    <p class="note">Prices are shown in Indian Rupees (₹).</p>
+  </section>
+  <section id="location">
+    <div class="location">
+      <h2>Visit Us</h2>
+      <p>📍 Kankaria Gate No. 3</p>
+      <p>Come by and enjoy a tasty snack!</p>
+    </div>
+  </section>
+</main>
+<footer>© Banshidhar Kachori Wala · Fresh snacks, good taste.</footer>
+</body>
+</html>
