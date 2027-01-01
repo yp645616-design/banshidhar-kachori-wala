@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Banshidhar Kachori Wala | Fresh & Delicious Food</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: #fff8f0; color: #2d1e12; line-height: 1.6; }
+    header { background: linear-gradient(135deg, #c84b11, #e87a1e); color: #ffffff; text-align: center; padding: 2.5rem 1rem; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); }
+    header h1 { font-size: 2.2rem; margin-bottom: 0.4rem; }
+    header p { font-size: 1.1rem; opacity: 0.95; }
+    .container { max-width: 1050px; margin: 2rem auto; padding: 0 1rem; }
+    h2 { font-size: 1.6rem; color: #b8420c; margin-bottom: 0.3rem; text-align: center; }
+    .subtitle { text-align: center; color: #5c4636; margin-bottom: 1.8rem; }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem; }
+    .card { background: #ffffff; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08); display: flex; flex-direction: column; }
+    .card img { width: 100%; height: 190px; object-fit: cover; display: block; }
+    .card-body { padding: 1rem; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
+    .card-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .card-desc { font-size: 0.9rem; color: #6b5647; margin-bottom: 0.8rem; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+    .price { font-size: 1.15rem; font-weight: 700; color: #b8420c; }
+    .qty-controls { display: flex; align-items: center; gap: 0.5rem; background: #fff1e2; border-radius: 25px; padding: 0.2rem 0.4rem; }
+    .qty-controls button { width: 28px; height: 28px; border: none; border-radius: 50%; background: #d95d16; color: #fff; font-size: 1.1rem; font-weight: bold; cursor: pointer; }
+    .qty-controls span { min-width: 18px; text-align: center; font-weight: 600; }
+    .cart-box { background: #ffffff; border-radius: 14px; padding: 1.5rem; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08); margin-bottom: 2rem; }
+    .cart-list { list-style: none; margin: 1rem 0; }
+    .cart-list li { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px dashed #e6d5c3; }
+    .empty-msg { color: #7d6757; text-align: center; padding: 0.5rem 0; }
+    .total-row { display: flex; justify-content: space-between; font-size: 1.25rem; font-weight: 700; color: #b8420c; margin-top: 1rem; padding-top: 0.8rem; border-top: 2px solid #f0dfd0; }
+    .clear-btn { margin-top: 1rem; width: 100%; padding: 0.7rem; border: none; border-radius: 8px; background: #2d1e12; color: #ffffff; font-size: 1rem; font-weight: 600; cursor: pointer; }
+    .hours-box { background: #fff1e2; border-left: 5px solid #d95d16; border-radius: 10px; padding: 1.2rem; text-align: center; margin-bottom: 2rem; }
+    footer { text-align: center; padding: 1.2rem; background: #2d1e12; color: #f5e6d8; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🥟 Banshidhar Kachori Wala</h1>
+    <p>Fresh &amp; Delicious Food</p>
+  </header>
+  <main class="container">
+    <h2>Our Digital Menu</h2>
+    <p class="subtitle">Choose your favourite food and quantity.</p>
+    <section class="menu-grid" id="menuGrid"></section>
+    <section class="cart-box">
+      <h2>Your Selected Items</h2>
+      <ul class="cart-list" id="cartList"><li class="empty-msg">No items selected yet.</li></ul>
+      <div class="total-row"><span>Total:</span><span id="totalAmount">₹0</span></div>
+      <button class="clear-btn" onclick="clearCart()">Clear Selection</button>
+    </section>
+    <section class="hours-box">
+      <h2>Opening Hours</h2>
+      <p><strong>Every Day:</strong> 9:00 AM – 10:00 PM</p>
+    </section>
+  </main>
+  <footer>&copy; 2027 Banshidhar Kachori Wala</footer>
+  <script>
+    const menuItems = [
+      { id: 1, name: "Special Pyaaz Kachori", desc: "Garama-garam khasta kachori lal aur hari chutney ke saath.", price: 30, image: "https://sinfullyspicy.com/wp-content/uploads/2021/03/3.jpg" },
+      { id: 2, name: "Crispy Punjabi Samosa", desc: "Masaledaar aloo filling aur pudina-imli chutney ke saath.", price: 20, image: "https://www.eitanbernath.com/wp-content/uploads/2019/06/SAMOSA-538-LOW-RES.jpg" },
+      { id: 3, name: "Garama-Garam Jalebi", desc: "Taazi, kurkuri aur rasbhari desi jalebi (100g plate).", price: 40, image: "https://www.jamoona.com/cdn/shop/files/Handgemacht-und-Frisch-400g-Jalebi--knusprig-und-saftig--9039745.png?v=1787576326&width=800" },
+      { id: 4, name: "Kulhad Masala Chai", desc: "Asli kulhad mein adrak aur elaichi wali kadak chai.", price: 15, image: "https://images.pexels.com/photos/36662612/pexels-photo-36662612.jpeg?cs=srgb&dl=pexels-sagar-mali-2977768-36662612.jpg&fm=jpg" }
+    ];
+    const cart = {};
+    function renderMenu() {
+      const grid = document.getElementById("menuGrid");
+      grid.innerHTML = menuItems.map(item => `
+        <div class="card">
+          <img src="${item.image}" alt="${item.name}" loading="lazy" />
+          <div class="card-body">
+            <div><div class="card-title">${item.name}</div><div class="card-desc">${item.desc}</div></div>
+            <div class="card-footer">
+              <span class="price">₹${item.price}</span>
+              <div class="qty-controls">
+                <button onclick="updateQty(${item.id}, -1)">-</button>
+                <span id="qty-${item.id}">${cart[item.id] || 0}</span>
+                <button onclick="updateQty(${item.id}, 1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+    function updateQty(id, change) {
+      const next = Math.max(0, (cart[id] || 0) + change);
+      if (next === 0) delete cart[id]; else cart[id] = next;
+      document.getElementById(`qty-${id}`).textContent = next;
+      renderCart();
+    }
+    function renderCart() {
+      const list = document.getElementById("cartList");
+      const totalEl = document.getElementById("totalAmount");
+      const ids = Object.keys(cart);
+      if (ids.length === 0) { list.innerHTML = '<li class="empty-msg">No items selected yet.</li>'; totalEl.textContent = "₹0"; return; }
+      let total = 0;
+      list.innerHTML = ids.map(id => {
+        const item = menuItems.find(m => m.id === Number(id));
+        const qty = cart[id];
+        const subtotal = item.price * qty;
+        total += subtotal;
+        return `<li><span>${item.name} × ${qty}</span><strong>₹${subtotal}</strong></li>`;
+      }).join("");
+      totalEl.textContent = `₹${total}`;
+    }
+    function clearCart() {
+      for (const id of Object.keys(cart)) delete cart[id];
+      renderMenu();
+      renderCart();
+    }
+    renderMenu();
+  </script>
+</body>
+</html>
