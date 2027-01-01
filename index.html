@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Banshidhar Kachori Wala | Fresh & Delicious Food</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: #fff6e6; color: #2d140c; line-height: 1.5; }
+    header { background: linear-gradient(135deg, #7c0a02, #b81d13); color: #ffffff; text-align: center; padding: 2rem 1rem 2.2rem; border-bottom: 5px solid #ffd500; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18); }
+    header h1 { font-size: 2.2rem; margin-bottom: 0.3rem; letter-spacing: 0.5px; }
+    header h1 span { color: #ffd500; }
+    header p { font-size: 1.1rem; font-style: italic; opacity: 0.95; }
+    .container { max-width: 1120px; margin: 1.8rem auto; padding: 0 1rem; }
+    .section-title { text-align: center; margin-bottom: 1.5rem; }
+    .section-title h2 { display: inline-block; background: #7c0a02; color: #ffffff; padding: 0.45rem 1.8rem; border-radius: 30px; font-size: 1.4rem; margin-bottom: 0.4rem; }
+    .section-title p { color: #6b3a24; font-size: 0.98rem; font-weight: 500; }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-bottom: 2rem; }
+    .card { background: #ffffff; border: 2px solid #f0d7b5; border-radius: 14px; overflow: hidden; box-shadow: 0 5px 14px rgba(0, 0, 0, 0.08); display: flex; flex-direction: column; transition: transform 0.2s ease; }
+    .card:hover { transform: translateY(-3px); }
+    .card img { width: 100%; height: 165px; object-fit: cover; display: block; background: #fff1e2; }
+    .card-body { padding: 0.9rem; display: flex; flex-direction: column; flex-grow: 1; text-align: center; }
+    .card-title { font-size: 1.08rem; font-weight: 700; color: #2d140c; margin-bottom: 0.35rem; }
+    .price { font-size: 1.15rem; font-weight: 800; color: #b81d13; margin-bottom: 0.7rem; }
+    .qty-controls { display: flex; align-items: center; justify-content: center; gap: 0.6rem; margin-top: auto; }
+    .qty-controls button { width: 32px; height: 32px; border: none; border-radius: 50%; background: #9e0b0f; color: #ffffff; font-size: 1.2rem; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .qty-controls button:hover { background: #7c0a02; }
+    .qty-controls span { min-width: 28px; padding: 0.2rem 0.5rem; border: 1px solid #d9c3a9; border-radius: 6px; font-weight: 700; background: #fffaf2; }
+    .bottom-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; margin-bottom: 2rem; }
+    .info-box { background: #7c0a02; color: #ffffff; border-radius: 14px; padding: 1.3rem; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+    .info-box h3 { color: #ffd500; font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .cart-box { background: #ffffff; border: 2px solid #9e0b0f; border-radius: 14px; padding: 1.3rem; box-shadow: 0 5px 14px rgba(0, 0, 0, 0.08); }
+    .cart-box h3 { color: #7c0a02; font-size: 1.2rem; margin-bottom: 0.7rem; text-align: center; }
+    .cart-list { list-style: none; margin-bottom: 0.8rem; max-height: 180px; overflow-y: auto; }
+    .cart-list li { display: flex; justify-content: space-between; padding: 0.35rem 0; border-bottom: 1px dashed #e2cbb0; font-size: 0.95rem; }
+    .empty-msg { color: #7a5c47; text-align: center; justify-content: center !important; border-bottom: none !important; }
+    .total-row { display: flex; justify-content: space-between; align-items: center; font-size: 1.3rem; font-weight: 800; color: #ffffff; background: #9e0b0f; padding: 0.55rem 0.9rem; border-radius: 8px; margin-bottom: 0.7rem; }
+    .clear-btn { width: 100%; padding: 0.55rem; border: none; border-radius: 8px; background: #2d140c; color: #ffffff; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+    .status-item { margin: 0.4rem 0; font-size: 0.95rem; }
+    .status-item span { color: #ffd500; font-weight: 700; }
+    footer { background: #590601; color: #ffd500; text-align: center; padding: 1rem; font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🥟 Banshidhar <span>Kachori Wala</span></h1>
+    <p>Fresh &amp; Delicious Food</p>
+  </header>
+
+  <main class="container">
+    <div class="section-title">
+      <h2>Our Digital Menu</h2>
+      <p>Choose your favourite food and quantity</p>
+    </div>
+
+    <section class="menu-grid" id="menuGrid"></section>
+
+    <section class="bottom-grid">
+      <div class="info-box">
+        <h3>⏰ Opening Hours</h3>
+        <p><strong>Every Day:</strong></p>
+        <p>9:00 AM – 10:00 PM</p>
+      </div>
+
+      <div class="cart-box">
+        <h3>🛒 Your Selected Items</h3>
+        <ul class="cart-list" id="cartList">
+          <li class="empty-msg">No items selected yet.</li>
+        </ul>
+        <div class="total-row">
+          <span>Total:</span>
+          <span id="totalAmount">₹0</span>
+        </div>
+        <button class="clear-btn" onclick="clearCart()">Clear Selection</button>
+      </div>
+
+      <div class="info-box">
+        <h3>Order Status</h3>
+        <p class="status-item">WhatsApp: <span>(Temporarily Closed)</span></p>
+        <p class="status-item">Online Payment: <span>(Temporarily Closed)</span></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2027 Banshidhar Kachori Wala | Eat Good &bull; Feel Good
+  </footer>
+
+  <script>
+    function makeFoodSvg(emoji, label, bg1, bg2) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${bg1}"/>
+            <stop offset="100%" stop-color="${bg2}"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="260" fill="url(#g)"/>
+        <circle cx="200" cy="112" r="64" fill="#ffffff" fill-opacity="0.88"/>
+        <text x="200" y="136" font-size="72" text-anchor="middle" font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif">${emoji}</text>
+        <rect x="44" y="192" width="312" height="42" rx="21" fill="#7c0a02"/>
+        <text x="200" y="220" font-size="20" font-weight="700" fill="#ffd500" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">${label}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    const menuItems = [
+      { id: 1,  name: "Dahi Kachori",    price: 50,  image: makeFoodSvg("🥣", "Dahi Kachori",    "#fff1e2", "#f6d0a8") },
+      { id: 2,  name: "Pavva",           price: 30,  image: makeFoodSvg("🍚", "Pavva",           "#fff8db", "#f7df8b") },
+      { id: 3,  name: "Normal Kachori",  price: 20,  image: makeFoodSvg("🥟", "Normal Kachori",  "#ffece0", "#f3be96") },
+      { id: 4,  name: "Vada Pav",        price: 30,  image: makeFoodSvg("🍔", "Vada Pav",        "#fff0dc", "#f2c58d") },
+      { id: 5,  name: "Bread Pakoda",    price: 50,  image: makeFoodSvg("🥪", "Bread Pakoda",    "#ffeedb", "#f4c895") },
+      { id: 6,  name: "Dahi Pani Puri",  price: 20,  image: makeFoodSvg("🧆", "Dahi Pani Puri",  "#e9f7ea", "#bfe6c5") },
+      { id: 7,  name: "Pizza",           price: 120, image: makeFoodSvg("🍕", "Pizza",           "#ffe8e0", "#f7b59e") },
+      { id: 8,  name: "Burger",          price: 150, image: makeFoodSvg("🍔", "Burger",          "#fff0dc", "#f0be86") },
+      { id: 9,  name: "French Fries",    price: 100, image: makeFoodSvg("🍟", "French Fries",    "#fff6d6", "#f7db7c") },
+      { id: 10, name: "Cheesy Vada Pav", price: 100, image: makeFoodSvg("🧀", "Cheesy Vada Pav", "#fff4d9", "#f4cf7a") },
+      { id: 11, name: "Dabeli",          price: 30,  image: makeFoodSvg("🌮", "Dabeli",          "#ffece3", "#f2beaa") },
+      { id: 12, name: "Oil Dabeli",      price: 50,  image: makeFoodSvg("🌭", "Oil Dabeli",      "#fff1df", "#f3c794") }
+    ];
+
+    const cart = {};
+
+    function renderMenu() {
+      const grid = document.getElementById("menuGrid");
+      grid.innerHTML = menuItems.map(item => `
+        <div class="card">
+          <img src="${item.image}" alt="${item.name}" />
+          <div class="card-body">
+            <div class="card-title">${item.name}</div>
+            <div class="price">₹${item.price}</div>
+            <div class="qty-controls">
+              <button onclick="updateQty(${item.id}, -1)">-</button>
+              <span id="qty-${item.id}">${cart[item.id] || 0}</span>
+              <button onclick="updateQty(${item.id}, 1)">+</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function updateQty(id, change) {
+      const next = Math.max(0, (cart[id] || 0) + change);
+      if (next === 0) delete cart[id]; else cart[id] = next;
+      document.getElementById(`qty-${id}`).textContent = next;
+      renderCart();
+    }
+
+    function renderCart() {
+      const list = document.getElementById("cartList");
+      const totalEl = document.getElementById("totalAmount");
+      const ids = Object.keys(cart);
+      if (ids.length === 0) {
+        list.innerHTML = '<li class="empty-msg">No items selected yet.</li>';
+        totalEl.textContent = "₹0";
+        return;
+      }
+      let total = 0;
+      list.innerHTML = ids.map(id => {
+        const item = menuItems.find(m => m.id === Number(id));
+        const qty = cart[id];
+        const subtotal = item.price * qty;
+        total += subtotal;
+        return `<li><span>${item.name} × ${qty}</span><strong>₹${subtotal}</strong></li>`;
+      }).join("");
+      totalEl.textContent = `₹${total}`;
+    }
+
+    function clearCart() {
+      for (const id of Object.keys(cart)) delete cart[id];
+      renderMenu();
+      renderCart();
+    }
+
+    renderMenu();
+  </script>
+</body>
+</html>
